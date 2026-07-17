@@ -1,0 +1,58 @@
+base_type: "bem"
+dir:
+  train: "/root/autodl-tmp/neurobem/training_data/bem/train"
+  val: "/root/autodl-tmp/neurobem/training_data/bem/validation"
+  test: "/root/autodl-tmp/neurobem/training_data/bem/test"
+  log: "/root/autodl-tmp/neurobem/train_logs"
+checkpoint:
+  resume_training: false
+  resume_file: ""
+  save_every_n_epochs: 1
+dataloading:
+  history_len: 20
+  label_len: 1
+  label_shift: 0
+  sampling_rate: 1
+  use_pos: false
+  use_att: false
+  use_linvel: true
+  use_angvel: true
+  use_motors: true
+  use_base_force: false
+  use_base_torque: false
+quadrotor:
+  mass: 0.772
+  inertia: [0.0025, 0.0021, 0.0043]
+network:
+  architecture: "TCN"
+  tcn:
+    layers: 2
+    kernel_sizes: [7, 5]
+    n_filters: [32, 32]
+    final_mlp_neurons: [20]
+    use_two_heads: true
+  mlp:
+    n_neurons: [64, 32]
+    use_two_heads: true
+loss:
+  weight_force: 1.0
+  weight_torque: 1.0
+  axis_weight_force: [1.0, 1.0, 3.0]
+  axis_weight_torque: [1.0, 1.0, 1.0]
+optim:
+  max_epochs: 1
+  batch_size: 128
+  init_lr: 1e-3
+  l2_regularization: 0.0
+  scheduler:
+    first_decay_steps: 10000
+    t_mul: 1.5
+    m_mul: 0.75
+    alpha: 0.01
+visualization:
+  generate_plots: false
+  window_size_viz: 1000
+hardware:
+  num_cpu_workers: 4
+  gpu_device: 0
+  max_memory: 12000

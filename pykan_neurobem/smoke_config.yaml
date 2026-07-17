@@ -1,0 +1,43 @@
+seed: 1
+device: cpu
+base_type: bem
+paths:
+  train: /root/autodl-tmp/neurobem/training_data/bem/train
+  val: /root/autodl-tmp/neurobem/training_data/bem/validation
+  test: /root/autodl-tmp/neurobem/training_data/bem/test
+  output_root: /root/autodl-tmp/neurobem/pykan_smoke
+data:
+  history_len: 20
+  sampling_rate: 1
+  use_pos: false
+  use_att: false
+  use_angvel: true
+  use_linvel: true
+  use_motors: true
+  use_base_force: false
+  use_base_torque: false
+model:
+  hidden: [4]
+  two_heads: true
+  grid: 2
+  spline_order: 2
+loss:
+  axis_weight_force: [1.0, 1.0, 3.0]
+  axis_weight_torque: [1.0, 1.0, 1.0]
+training:
+  optimizer: Adam
+  epochs: 1
+  lr: 0.001
+  batch_size: 16
+  max_train_samples: 32
+  max_val_samples: 16
+  max_test_samples: 16
+  eval_batch_size: 16
+  weight_decay: 0.0
+  scheduler_first_decay_steps: 10
+  scheduler_t_mul: 1.5
+  scheduler_m_mul: 0.75
+  scheduler_alpha: 0.01
+  save_every_n_epochs: 1
+  max_plot_points: 100
+  resume: null

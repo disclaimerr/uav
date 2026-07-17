@@ -1,0 +1,48 @@
+seed: 1
+device: cuda
+base_type: bem
+paths:
+  # Same deterministic, flight-disjoint full split used by the official NN run.
+  train: /root/autodl-tmp/neurobem/full_split/bem/train
+  val: /root/autodl-tmp/neurobem/full_split/bem/validation
+  test: /root/autodl-tmp/neurobem/full_split/bem/test
+  output_root: /root/autodl-tmp/neurobem/pykan_runs
+data:
+  history_len: 20
+  sampling_rate: 1
+  use_pos: false
+  use_att: false
+  use_angvel: true
+  use_linvel: true
+  use_motors: true
+  use_base_force: false
+  use_base_torque: false
+model:
+  # Benchmarked on the local 31.5 GiB RTX 4080 SUPER. Together with batch 32768,
+  # this reaches about 16 GiB for forward/backward and leaves room for grid updates.
+  hidden: [128, 64]
+  # Mirror the original TCN's independent force and torque branches.
+  two_heads: true
+  grid: 3
+  spline_order: 3
+loss:
+  axis_weight_force: [1.0, 1.0, 3.0]
+  axis_weight_torque: [1.0, 1.0, 1.0]
+training:
+  optimizer: Adam
+  epochs: 60
+  lr: 0.001
+  batch_size: 4096
+  # null means every window in the split is used.
+  max_train_samples: null
+  max_val_samples: null
+  max_test_samples: null
+  eval_batch_size: 8192
+  weight_decay: 0.0
+  scheduler_first_decay_steps: 10000
+  scheduler_t_mul: 1.5
+  scheduler_m_mul: 0.75
+  scheduler_alpha: 0.01
+  save_every_n_epochs: 5
+  max_plot_points: 50000
+  resume: null
